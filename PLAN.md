@@ -1,6 +1,6 @@
 # Know Before You Rent: detailed plan for Phase 1
 
-Status: approved by Esraa on 22 December 2026. Steps 1 (data script), 2 (address search), 3 (report card) and 4 (words) done. Step 5 (finish) done except for a real screen reader: keyboard, labels, large text and contrast checked, and Esraa approved it on a phone on 22 December 2026 after changes to the Back button, comparison wording and home picture (`site/img/skyline.svg`). Step 6 (publish) approved by Esraa on 22 December 2026.
+Status: approved by Esraa on 22 December 2026. Steps 1 (data script), 2 (address search), 3 (report card) and 4 (words) done. Step 5 (finish) done except for a real screen reader: keyboard, labels, large text and contrast checked, and Esraa approved it on a phone on 22 December 2026 after changes to the Back button, comparison wording and home picture (`site/img/skyline.svg`). Step 6 (publish) approved by Esraa and done on 22 December 2026: https://elnagdie.github.io/know-before-you-rent/. Next: step 7, try it with five renters.
 
 ## What we're building
 
