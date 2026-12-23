@@ -127,7 +127,9 @@ function compareStreet(typed, street, allowClose) {
 export function buildIndex(data) {
   const streets = new Map();
   const add = (building, scored) => {
-    const [, from, to, letter, name] = building.address.match(/^(\d+)(?:-(\d+))?(?: ([A-Z]))? (.+)$/);
+    const parts = building.address?.match(/^(\d+)(?:-(\d+))?(?: ([A-Z]))? (.+)$/);
+    if (!parts) return; // one odd address must never stop the whole search
+    const [, from, to, letter, name] = parts;
     if (!streets.has(name)) {
       streets.set(name, { name, words: words(name).map((word) => FORMS.get(word) ?? [word]), places: [] });
     }

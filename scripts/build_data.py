@@ -177,7 +177,7 @@ def pet_note(value):
     note = text(value)
     if not note or note.upper() in EMPTY_PET_NOTES or len(note) > 90:
         return None
-    if re.search(r"@|\d{3}\D?\d{3}\D?\d{4}", note):  # never republish contact details
+    if "@" in note or len(re.sub(r"\D", "", note)) >= 7:  # never republish contact details, however they are written
         return None
     return note.capitalize()
 
@@ -228,6 +228,11 @@ def check_columns(rows, wanted, label):
         raise DataProblem(f"The {label} file is missing: {', '.join(sorted(missing))}")
 
 
+def is_searchable(address):
+    """The website's search needs a number, then a street name. Keep in step with buildIndex in search.js."""
+    return bool(re.fullmatch(r"[0-9]+(-[0-9]+)?( [A-Z])? .+", address or ""))
+
+
 def latest_evaluations(rows):
     latest = {}
     for row in rows:
@@ -243,7 +248,7 @@ def build(evaluations, registrations, evaluations_date="", registrations_date=""
     registered = {str(r["RSN"]): r for r in registrations}
     scored, skipped, closed = [], [], set()
     for rsn, row in latest_evaluations(evaluations).items():
-        if is_closed(row["SITE ADDRESS"]):
+        if is_closed(row["SITE ADDRESS"]) or not is_searchable(tidy_address(row["SITE ADDRESS"])):
             skipped.append(row["SITE ADDRESS"])
             closed.add(rsn)
             continue
@@ -273,7 +278,7 @@ def build(evaluations, registrations, evaluations_date="", registrations_date=""
     unscored = [
         {"id": rsn, "address": tidy_address(r["SITE_ADDRESS"])}
         for rsn, r in sorted(registered.items(), key=lambda pair: int(pair[0]))
-        if rsn not in known and not is_closed(r["SITE_ADDRESS"])
+        if rsn not in known and not is_closed(r["SITE_ADDRESS"]) and is_searchable(tidy_address(r["SITE_ADDRESS"]))
     ]
     return {
         "built": (today or date.today()).isoformat(),
@@ -326,7 +331,7 @@ def main():
     save(data, OUTPUT)
     print(f"Saved {len(data['buildings'])} scored buildings and {len(data['unscored'])} without a score")
     print(f"Without details: {sum(b['details'] is None for b in data['buildings'])}")
-    print(f"Skipped as closed: {', '.join(skipped) or 'none'}")
+    print(f"Skipped, closed or no readable address: {', '.join(skipped) or 'none'}")
     print(f"Middle score: {data['medianScore']}. File size: {OUTPUT.stat().st_size // 1024} KB")
 
 

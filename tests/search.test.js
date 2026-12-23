@@ -104,3 +104,8 @@ test("fast enough to run on every key press", () => {
   for (const text of ["1", "19", "bay", "1911 bayview", "1911 bayveiw av", "lawrnce", "zzzzzzzz yyyyyyy"]) search(index, text);
   assert.ok((performance.now() - start) / 7 < 50);
 });
+
+test("one odd address never stops the search", () => {
+  const odd = buildIndex({ buildings: [{ id: "1", address: "Old Rd" }, { id: "2", address: null }, { id: "3", address: "5 New Rd" }], unscored: [] });
+  assert.equal(search(odd, "5 new rd").open.id, "3");
+});

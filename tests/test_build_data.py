@@ -65,7 +65,8 @@ class Tidying(unittest.TestCase):
 
     def test_pet_notes(self):
         self.assertEqual(bd.pet_note("NO EXOTIC PETS"), "No exotic pets")
-        for useless in ("NONE", "N/A", "NO RESTRICTIONS", "0", None, "CALL 416-555-0100", "A@B.CA"):
+        for useless in ("NONE", "N/A", "NO RESTRICTIONS", "0", None, "CALL 416-555-0100", "A@B.CA",
+                        "Call (416) 555-0100", "416 - 555 - 0100", "4165550100", "555-0100"):
             self.assertIsNone(bd.pet_note(useless))
 
 
@@ -84,6 +85,11 @@ class Building(unittest.TestCase):
         self.assertIsNone(data["buildings"][0]["details"])
         self.assertEqual(skipped, ["70 OLD RD--CLOSED"])
         self.assertEqual([b["id"] for b in data["unscored"]], ["1"])
+
+    def test_an_address_without_a_number_is_skipped(self):
+        data, skipped = run([evaluation(rsn="2"), evaluation(rsn="1", address="OLD RD")])
+        self.assertEqual([b["id"] for b in data["buildings"]], ["2"])
+        self.assertEqual((skipped, data["unscored"]), (["OLD RD"], []))
 
     def test_a_closed_building_never_comes_back_as_unscored(self):
         data, _ = run([evaluation(rsn="1", address="70 OLD RD--CLOSED")])
