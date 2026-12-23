@@ -1,0 +1,86 @@
+// Every sentence a renter reads about a building's condition. Esraa edits this file.
+//
+// Each topic groups the inspection items a renter would think of together.
+// Topics are listed in the order they matter to someone choosing a home: when two topics
+// scored equally low, the one higher up this list is shown first.
+//   name      what the topic is called on the card
+//   ask       the question to put to the landlord when it scored low
+//   items     the City's item name -> everyday words
+//   paperwork true for records and plans, which always come last
+
+export const TOPICS = [
+  { name: "Pest control in shared areas",
+    ask: "Has this unit, or any next to it, been treated for pests in the past year?",
+    items: { "COMMON AREA PESTS": "pests" } },
+  { name: "Elevators",
+    ask: "How often were the elevators out of service this past year?",
+    items: { "ELEVATOR MAINTENANCE": "elevator upkeep", "ELEVATOR COSMETICS": "how the elevators look" } },
+  { name: "Windows",
+    ask: "Can I open, close and lock each window while I’m here?",
+    items: { "WINDOWS": "windows" } },
+  { name: "Balconies",
+    ask: "If the unit has a balcony, can I use it now, or is it closed for repairs?",
+    items: { "BALCONY GUARDS": "balcony railings" } },
+  { name: "Stairwells",
+    ask: "What has been fixed in the stairwells since the last inspection?",
+    items: { "STAIRWELL - LANDING AND STEPS": "steps and landings", "INT. HANDRAIL / GUARD - SAFETY": "handrail safety",
+      "STAIRWELL LIGHTING": "stairwell lighting", "STAIRWELL - WALLS AND CEILING": "stairwell walls and ceilings",
+      "INT. HANDRAIL / GUARD - MAINT.": "handrail upkeep" } },
+  { name: "Electrical and lighting",
+    ask: "Which lights or wiring still need repair, and can I test the outlets in this unit?",
+    items: { "ELECTRICAL SERVICES / OUTLETS": "wiring and outlets", "INT. LOBBY / HALLWAY LIGHTING": "lobby and hallway lighting" } },
+  { name: "Hallway ventilation",
+    ask: "Do the hallways get stuffy or hold cooking smells?",
+    items: { "COMMON AREA VENTILATION": "ventilation" } },
+  { name: "Entrance and intercom",
+    ask: "Can I try the front door lock and the intercom?",
+    items: { "EXTERIOR DOORS": "outside doors", "INTERCOM": "intercom", "NUMBERING OF PROPERTY": "building number sign" } },
+  { name: "Emergency contact and notices",
+    ask: "Who do I call after hours if there is no heat or water?",
+    items: { "EMERGENCY CONTACT SIGN": "emergency contact sign", "TENANT NOTIFICATION BOARD": "tenant notice board" } },
+  { name: "Outside of the building",
+    ask: "Is any outside work planned this year, and would it affect this unit’s windows or balcony?",
+    items: { "BUILDING EXTERIOR": "building exterior", "RETAINING WALLS": "retaining walls" } },
+  { name: "Cleanliness",
+    ask: "Which days are the shared areas cleaned?",
+    items: { "BUILDING CLEANLINESS": "cleanliness", "GRAFFITI": "graffiti" } },
+  { name: "Laundry room",
+    ask: "Can I see the laundry room, and how many machines work today?",
+    items: { "LAUNDRY ROOM": "laundry room" } },
+  { name: "Garbage and recycling",
+    ask: "Can I see where the garbage and recycling go?",
+    items: { "GARBAGE/COMPACTOR ROOM": "garbage room", "CHUTE ROOMS - MAINTENANCE": "garbage chute rooms",
+      "EXT. RECEPTACLE STORAGE AREA": "outdoor bin area", "INT. RECEPTACLE STORAGE AREA": "indoor bin area" } },
+  { name: "Hallways",
+    ask: "Are the hallways due for repairs or painting, and when?",
+    items: { "INTERIOR HALLWAY FLOORS": "hallway floors", "INT. HALLWAY - WALLS / CEILING": "hallway walls and ceilings" } },
+  { name: "Lobby and mailboxes",
+    ask: "Where do packages go, and do the mailboxes lock?",
+    items: { "LOBBY FLOORS": "lobby floors", "LOBBY - WALLS AND CEILING": "lobby walls and ceilings", "MAIL RECEPTACLES": "mailboxes" } },
+  { name: "Parking areas",
+    ask: "If I rent a parking spot, can I see the exact one before I sign?",
+    items: { "PARKING AREAS": "parking areas" } },
+  { name: "Walkways and grounds",
+    ask: "Who clears the snow and ice, and how soon after a storm?",
+    items: { "EXTERIOR WALKWAYS": "walkways", "CATCH BASINS / STORM DRAINAGE": "storm drains", "EXTERIOR GROUNDS": "grounds",
+      "FENCING": "fences", "ACCESSORY BUILDINGS": "sheds and other small buildings",
+      "ABANDONED EQUIP./DERELICT VEH.": "abandoned vehicles or equipment" } },
+  { name: "Storage and amenities",
+    ask: "Which amenities are open now, and does storage cost extra?",
+    items: { "STORAGE AREAS/LOCKERS MAINT.": "storage and lockers", "POOLS": "pool", "OTHER AMENITIES": "other amenities",
+      "CLOTHING DROP BOXES": "clothing donation boxes" } },
+  { name: "Building plans and records", paperwork: true,
+    ask: "How do I report a repair, and how long did the last few take?",
+    items: { "TENANT SERVICE REQUEST LOG": "tenant repair requests log", "PEST CONTROL LOG": "pest control log",
+      "MAINTENANCE LOG": "maintenance log", "CLEANING LOG": "cleaning log", "STATE OF GOOD REPAIR PLAN": "repair plan",
+      "VITAL SERVICE PLAN": "plan for heat, water and power outages", "ELECTRICAL SAFETY PLAN": "electrical safety plan" } },
+];
+
+/** For any rental. The first three are used when nothing scored low. */
+export const GENERAL_QUESTIONS = [
+  "How do I report a repair, and how long did the last one take?",
+  "Which bills would I pay on top of the rent, and about how much are they?",
+  "Who do I call after hours if there is no heat or water?",
+  "Has this home been treated for pests in the past year?",
+  "Is this the exact unit I’d be renting?",
+];

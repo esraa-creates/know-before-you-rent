@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Know Before You Rent, Toronto</title>
+  <meta name="description" content="Look up a Toronto rental building and see what city inspectors found, in plain words.">
+  <meta name="theme-color" content="#f3eef8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23432a52'/%3E%3Cpath d='M4 3h3v4H4zM9 9h3v4H9z' fill='%23ffd166'/%3E%3Cpath d='M9 3h3v4H9zM4 9h3v4H4z' fill='%23745a84'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#address">Skip to the search</a>
+  <header class="top"><a href="#/">Know Before You Rent</a></header>
+
+  <main id="main" tabindex="-1">
+    <section id="home">
+      <h1>Look up a Toronto rental building before you sign</h1>
+      <p class="lead">City inspectors score most of Toronto’s larger rental buildings. Type an address to see what they found.</p>
+    </section>
+
+    <section id="result" hidden></section>
+
+    <form id="search" role="search" autocomplete="off">
+      <label for="address">Building address</label>
+      <div class="field">
+        <input id="address" type="text" inputmode="text" enterkeyhint="search" spellcheck="false" autocapitalize="words"
+          autocomplete="off" maxlength="120" role="combobox" aria-expanded="false" aria-controls="suggestions"
+          aria-autocomplete="list" aria-describedby="status">
+        <button type="submit">Check building</button>
+        <ul id="suggestions" role="listbox" aria-label="Matching buildings" hidden></ul>
+      </div>
+      <p id="status" role="status">Try a number and street, like 1911 Bayview Ave.</p>
+    </form>
+    <noscript><p>This tool needs JavaScript to search. You can also use the <a href="https://www.toronto.ca/community-people/housing-shelter/rental-housing-rights-information/housing-property-standards/apartment-building-standards/">City of Toronto’s apartment building pages</a>.</p></noscript>
+  </main>
+
+  <div id="skyline"><img src="img/skyline.svg" alt="" width="1200" height="240"></div>
+
+  <footer>
+    <p>An independent project, not run by the City of Toronto. <span id="updated"></span></p>
+    <p>Contains information licensed under the <a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a>. Nothing you type leaves this page. GitHub hosts this site and logs visitors’ IP addresses for security.</p>
+  </footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
